@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTN – Acceso al Sistema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Variables ─────────────────────────────────────────── */
+    :root {
+      --utn-blue:   #003366;
+      --utn-red:    #cc0000;
+      --utn-light:  #e8eef5;
+      --accent:     #0055aa;
+      --card-bg:    #ffffff;
+      --text:       #1a1a2e;
+      --subtle:     #6b7280;
+      --error-bg:   #fff0f0;
+      --error-txt:  #b91c1c;
+      --input-border: #c9d4e0;
+      --radius:     12px;
+      --shadow:     0 20px 60px rgba(0,51,102,.15), 0 4px 16px rgba(0,51,102,.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--utn-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 20% 110%, rgba(0,85,170,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% -10%, rgba(204,0,0,.08) 0%, transparent 55%);
+    }
+
+    /* ── Card ──────────────────────────────────────────────── */
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 420px;
+      overflow: hidden;
+      animation: slideUp .55s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Header strip ──────────────────────────────────────── */
+    .card-header {
+      background: var(--utn-blue);
+      padding: 2rem 2.2rem 1.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-header::after {
+      content: '';
+      position: absolute;
+      right: -30px; bottom: -40px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.06);
+    }
+    .card-header::before {
+      content: '';
+      position: absolute;
+      right: 20px; bottom: -70px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin-bottom: 1rem;
+    }
+
+    /* UTN asterisk-style logo made with CSS */
+    .logo-icon {
+      width: 44px; height: 44px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .logo-icon span {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -2px;
+      font-family: 'DM Serif Display', serif;
+    }
+
+    .logo-text {
+      color: #fff;
+    }
+    .logo-text strong {
+      display: block;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      letter-spacing: .5px;
+      line-height: 1;
+    }
+    .logo-text small {
+      font-size: .7rem;
+      font-weight: 300;
+      opacity: .75;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .card-header h2 {
+      color: rgba(255,255,255,.9);
+      font-size: .85rem;
+      font-weight: 400;
+      letter-spacing: .4px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      padding-top: .75rem;
+      margin-top: .1rem;
+    }
+
+    /* ── Form body ─────────────────────────────────────────── */
+    .card-body {
+      padding: 2rem 2.2rem 2.2rem;
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: .45rem;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: .75rem 1rem;
+      border: 1.5px solid var(--input-border);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      color: var(--text);
+      background: #fafbfd;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(0,85,170,.1);
+    }
+
+    /* ── Error message ─────────────────────────────────────── */
+    #error-box {
+      display: none;
+      background: var(--error-bg);
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--utn-red);
+      border-radius: var(--radius);
+      padding: .75rem 1rem;
+      margin-bottom: 1.2rem;
+      color: var(--error-txt);
+      font-size: .88rem;
+      font-weight: 500;
+      animation: shake .4s cubic-bezier(.36,.07,.19,.97);
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px);  }
+      30%, 50%, 70% { transform: translateX(-4px); }
+      40%, 60% { transform: translateX(4px);  }
+    }
+
+    /* ── Submit button ─────────────────────────────────────── */
+    .btn-ingresar {
+      width: 100%;
+      padding: .85rem;
+      background: var(--utn-blue);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .3px;
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-ingresar:hover {
+      background: var(--accent);
+      box-shadow: 0 6px 20px rgba(0,85,170,.35);
+      transform: translateY(-1px);
+    }
+    .btn-ingresar:active { transform: translateY(0); }
+
+    .btn-ingresar.loading {
+      pointer-events: none;
+      opacity: .7;
+    }
+    .btn-ingresar.loading::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 20%, rgba(255,255,255,.2) 50%, transparent 80%);
+      background-size: 200% 100%;
+      animation: shimmer 1s infinite;
+    }
+    @keyframes shimmer {
+      from { background-position: -200% 0; }
+      to   { background-position:  200% 0; }
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 1.4rem;
+      font-size: .75rem;
+      color: #aab4c0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <!-- Header -->
+  <div class="card-header">
+    <div class="logo-row">
+      <div class="logo-icon"><span>✳</span></div>
+      <div class="logo-text">
+        <strong>UTN</strong>
+        <small>Facultad Regional Mendoza</small>
+      </div>
+    </div>
+    <h2>Sistema de Gestión de Usuarios — Programación 4</h2>
+  </div>
+
+  <!-- Form -->
+  <div class="card-body">
+    <div id="error-box"></div>
+
+    <div class="field">
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" placeholder="Ingrese su usuario" autocomplete="username" />
+    </div>
+
+    <div class="field">
+      <label for="clave">Clave</label>
+      <input type="password" id="clave" placeholder="Ingrese su clave" autocomplete="current-password" />
+    </div>
+
+    <button class="btn-ingresar" id="btn-ingresar" onclick="login()">Ingresar</button>
+
+    <p class="footer-note">UTN FRM &mdash; TP N°1 &mdash; 2025</p>
+  </div>
+</div>
+
+<script>
+  // Permite ingresar con Enter
+  document.getElementById('clave').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') login();
+  });
+  document.getElementById('usuario').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') login();
+  });
+
+  function showError(msg) {
+    var box = document.getElementById('error-box');
+    box.textContent = msg;
+    box.style.display = 'block';
+    // Re-trigger shake animation
+    box.style.animation = 'none';
+    box.offsetHeight; // reflow
+    box.style.animation = '';
+  }
+
+  function hideError() {
+    document.getElementById('error-box').style.display = 'none';
+  }
+
+  function login() {
+    hideError();
+
+    var user = document.getElementById('usuario').value.trim();
+    var pass = document.getElementById('clave').value.trim();
+
+    if (!user || !pass) {
+      showError('Por favor complete usuario y clave.');
+      return;
+    }
+
+    var btn = document.getElementById('btn-ingresar');
+    btn.classList.add('loading');
+    btn.textContent = 'Verificando...';
+
+    var url = 'http://localhost:3000/tp1/login?user=' + encodeURIComponent(user) +
+              '&pass=' + encodeURIComponent(pass);
+
+    fetch(url)
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        btn.classList.remove('loading');
+        btn.textContent = 'Ingresar';
+
+        if (data.respuesta === 'OK') {
+          window.location.href = 'lista.html';
+        } else {
+          showError(data.mje || 'Error desconocido');
+        }
+      })
+      .catch(function(err) {
+        btn.classList.remove('loading');
+        btn.textContent = 'Ingresar';
+        showError('No se pudo conectar con el servidor. Verifique que el backend esté corriendo.');
+      });
+  }
+</script>
+
+</body>
+</html>
